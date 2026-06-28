@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Batch Sheet",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Batch Sheet"
+  },
+  "ui5AppDetails": {
+    "appId": "zbatchsheetv2.zbatchsheetv2"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_52C589D76B96500269CD95EB94A7E1F24DC58241_TM",
+    "semanticObject": "zbatchsheetv2",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_52C589D76B96500269CD95EB94A7E1F24DC58241_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Batch Sheet"
+      }
+    }
+  ]
+}

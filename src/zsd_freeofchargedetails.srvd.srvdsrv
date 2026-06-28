@@ -1,0 +1,4 @@
+@EndUserText.label: 'Free Of Charge Details'
+define service ZSD_FREEOFCHARGEDETAILS {
+  expose ZC_FREEOFCHARGEDETAILS;
+}

@@ -1,0 +1,67 @@
+projection implementation in class ZBP_C_BATCH_SHEET_HDR unique;
+strict ( 2 );
+use draft;
+use side effects;
+define behavior for ZC_BATCH_SHEET_HDR alias ZcBatchSheetHdr
+
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use action hold;
+  use action save;
+  use action release;
+  use action calculate_qty;
+  use action fetch_so;
+  use action Additional_line;
+  use action new_line;
+  use action CheckAvail;
+  use action navigate;
+  use action AddItem;
+  use action Reset;
+
+use event Syn1;
+
+
+   use action Print;
+   use action PickListPrint;
+
+
+use action CreateBatchSheet;
+field ( readonly  ) BatchStatus;  //,FGBatchNo;
+
+
+    use association _item { create; with draft;}
+   use association  _sodetails { create ; with draft;}
+
+}
+define behavior for ZC_BATCHSHEET_ITEM
+ {
+ use update;
+ use delete;
+ use action copydetails;
+ use action delete_itm;
+use action additionalline;
+use action prtselect;
+use action prtunselect;
+
+ use association _root { with draft; }
+ }
+
+ define behavior for ZC_SALESORDER
+ {
+ use update;
+ use delete;
+use action confirm_so;
+use action validsoitm;
+
+ use association _root { with draft; }
+ }

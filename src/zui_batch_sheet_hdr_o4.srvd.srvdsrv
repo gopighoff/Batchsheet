@@ -1,0 +1,15 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_BATCH_SHEET_HDR'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_BATCH_SHEET_HDR'
+  }
+}
+define service ZUI_BATCH_SHEET_HDR_O4
+  provider contracts odata_v4_ui {
+  expose ZC_BATCH_SHEET_HDR;
+  expose ZC_BATCHSHEET_ITEM;
+  expose ZC_SALESORDER;
+  expose ZC_MFGORDERCOMPONENT;
+}

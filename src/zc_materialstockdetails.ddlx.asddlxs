@@ -1,0 +1,121 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+    title.label: 'Material Stock Detail',
+        typeName: 'Material Stock Detail',
+        typeNamePlural: 'Material Stock Details',
+        title: {
+            type: #STANDARD, value: 'Product'
+        }
+    }
+}
+annotate entity ZC_MATERIALSTOCKDETAILS with
+{
+  @UI:
+  {
+  lineItem:
+  [ { position: 10 } ],
+  identification: [ { position: 10 } ] }
+  @EndUserText.label: 'EPGrade'
+  Product;
+  @UI:
+  {
+  lineItem:
+  [ { position: 20 } ],
+  identification: [ { position: 20 } ] }
+  @EndUserText.label: 'BatchNo'
+  Batch;
+  @UI:
+  {
+  lineItem:
+  [ { position: 30 } ],
+  identification: [ { position: 30 } ] }
+  @EndUserText.label: 'StorageLocation'
+  StorageLocation;
+  @UI:
+  {
+  lineItem:
+  [ { position: 40 } ],
+  identification: [ { position: 40} ] }
+  @EndUserText.label: 'On Hand Quantity'
+  MatlWrhsStkQtyInMatlBaseUnit;
+
+
+  @UI:
+  {
+  lineItem:
+  [ { position: 50 } ],
+  identification: [ { position: 50} ] }
+  @EndUserText.label: 'Unrestricted Stock Qty'
+  UnrestrictedStockQty;
+
+
+  //Added by E022 23-03-2026
+  //  @UI:
+  //  {
+  //  lineItem:
+  //  [ { position: 60 } ],
+  //  identification: [ { position: 60} ] }
+  //  @EndUserText.label: 'Restricted Qty'
+  @UI.hidden: true
+  RestrictedQty;
+
+  @UI:
+  {
+  lineItem:
+  [ { position: 60 } ],
+  identification: [ { position: 60} ] }
+  @EndUserText.label: 'Blocked Qty'
+  BlockedStockQty;
+
+  @UI:
+  {
+  lineItem:
+  [ { position: 70 } ],
+  identification: [ { position: 70} ] }
+  @EndUserText.label: 'Qual. insp Qty'
+  QualityStockQty;
+  //Added by E022 23-03-2026
+
+
+
+
+
+
+
+  @UI:
+  {
+  lineItem:
+  [ { position: 80 } ],
+  identification: [ { position: 80 } ] }
+  @EndUserText.label: 'FGBatch'
+  FGBatch;
+  @UI:
+  {
+  lineItem:
+  [ { position: 90 } ],
+  identification: [ { position: 90 } ] }
+  @EndUserText.label: 'OrderNo'
+  SO;
+  @UI:
+  {
+  lineItem:
+  [ { position: 100 } ],
+  identification: [ { position: 100 } ] }
+  @EndUserText.label: 'LineNo'
+  SOItem;
+  @UI:
+  {
+  lineItem:
+  [ { position: 110 } ],
+  identification: [ { position: 110 } ] }
+  @EndUserText.label: 'AllocateQty'
+  AllocateQty;
+  @UI:
+  {
+  lineItem:
+  [ { position: 120 } ],
+  identification: [ { position: 120} ] }
+  @EndUserText.label: 'Customer'
+  CustomerName;
+}

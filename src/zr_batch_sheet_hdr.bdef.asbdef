@@ -1,0 +1,299 @@
+managed implementation in class ZBP_R_BATCH_SHEET_HDR unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_BATCH_SHEET_HDR alias ZrBatchSheetHdr
+persistent table zbatch_sheet_hdr
+
+draft table zbtch_shet_hdr_d
+etag master Locallastchangedat
+lock master total etag Lastchangedat
+authorization master ( global, instance )
+with additional save
+{
+  field ( mandatory : create )
+  Productionorder;
+
+  field ( readonly )
+
+  Orderqty,
+  ProductionUnit,
+  Orderdate,
+  Totalloss,
+  Bagweight,
+  Epgrade,
+  CMNno,
+  Color,
+
+
+  // BatchSize,
+  //BatchStatus,
+  //BatchCreate,
+  Batchcreated,
+  //FGBatchNo,
+  Balanceqty,
+  Qtytoproduce,
+  Createdby,
+  created_by,
+  changedby,
+
+  Createdat,
+  Locallastchangedby,
+  Locallastchangedat,
+  Lastchangedat;
+
+  field ( readonly : update )
+  Productionorder;
+
+  //Features
+  //  field ( features : instance )
+  //  Orderqty,
+  //  ProductionUnit;
+
+  field ( features : instance ) AppTest, SplInstruct, Comments, Losspercent, Machine, Noofbatches, Carrierbatchno, Carrierqty, BatchSize,
+  FGBatchNo, CalculateType;
+
+  create ( features : global );
+  update ( features : instance );
+  delete ( features : instance );
+
+
+  action ( features : instance ) hold result [0..1] $self;
+  action save result [0..1] $self;
+  action ( features : instance ) release result [0..1] $self;
+  action ( features : instance ) calculate_qty result [0..1] $self;
+  action ( features : instance ) fetch_so result [0..1] $self;
+  action ( features : instance ) Additional_line result [0..1] $self;
+  action ( features : instance ) new_line result [0..1] $self;
+  action batch result [0..1] $self;
+  action ( features : instance ) CheckAvail result [0..1] $self;
+  action navigate result [0..1] $self;
+  action ( features : instance ) AddItem parameter ZAE_ADDLINE;
+  action ( features : instance ) Reset result [0..1] $self;
+
+
+  static action Print parameter ZABS_ProductionOrder result [1] ZABS_ADS_MEDIA1;
+  static action ( features : global ) PickListPrint parameter ZABS_ProductionOrder result [1] ZABS_ADS_MEDIA1;
+
+
+
+  static default factory action ( features : global ) CreateBatchSheet parameter ZD_CREATEBATCHDATA [1];
+
+  event Sync_component parameter ZD_BATCHSHEETEVENT;
+  event Sync_release parameter ZD_BATCHSHEET_RELEASE;
+  event Syn1
+  for side effects;
+
+
+  determination onModifyRoot on modify
+  {
+    create; update; field Noofbatches;
+    field BatchSize;
+
+  }
+
+  determination onSave on save { create; update; }
+
+  determination onDelete on save { delete; }
+  side effects
+  {
+    event Syn1 affects field ( BatchStatus ), $self;
+
+    action hold affects $self;
+    action save affects $self;
+    action release affects $self;
+    action calculate_qty affects $self;
+    action fetch_so affects $self;
+    action Additional_line affects entity _item, $self;
+    action new_line affects $self;
+    action batch affects $self;
+    action CheckAvail affects $self;
+    action navigate affects $self;
+    field Noofbatches affects $self, entity _item;
+    action AddItem affects $self, entity _item;
+    action Reset affects $self;
+    field BatchSize affects $self;
+    field BatchStatus affects $self;
+    field Qtytoproduce affects $self, entity _item;
+    field Balanceqty affects $self, entity _item;
+    field Totalloss affects $self, entity _item;
+    field Losspercent affects $self, entity _item;
+    field Carrierqty affects $self, entity _item;
+
+
+
+  }
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    //determination ( always ) onSave;
+  }
+
+
+  mapping for zbatch_sheet_hdr
+    {
+      Productionorder    = productionorder;
+      Orderqty           = orderqty;
+      ProductionUnit     = unitcode;
+      Losspercent        = losspercent;
+      Totalloss          = totalloss;
+      Bagweight          = bagweight;
+      Balanceqty         = balanceqty;
+      Qtytoproduce       = qtytoproduce;
+      Copieddata         = iscopied;
+      Machine            = machine;
+      Epgrade            = epgrade;
+      Color              = color;
+      Noofbatches        = noofbatches;
+      Carrierqty         = carrierqty;
+      Carrierbatchno     = carrierbatchno;
+      Apptest            = apptest;
+      Splinstruct        = splinstruct;
+      PreparedBy         = preparedby;
+      ReleasedBy         = releasedby;
+      Comments           = comments;
+      FGBatchNo          = fgbatchno;
+      Batchcreated       = batchcreate;
+      CMNno              = cmnno;
+      CarryReserveItm    = reservationitm;
+      CalculateType      = calculatetype;
+      BatchSize          = batchsize;
+      BatchStatus        = batchstatus;
+      //Releaseact = releaseact;
+      Createdby          = createdby;
+      Createdat          = createdat;
+      Locallastchangedby = locallastchangedby;
+      Locallastchangedat = locallastchangedat;
+      Lastchangedat      = lastchangedat;
+    }
+  association _item { create ( features : instance ); with draft; }
+  association _sodetails { create ( features : instance ); with draft; }
+
+}
+
+define behavior for ZR_BATCHSHEET_ITEM alias Item
+persistent table zbatchsheet_item
+draft table zbatchsht_item_d
+lock dependent by _root
+//authorization master (global)
+authorization dependent by _root
+etag master LastChangedAt
+//late numbering
+with additional save
+{
+
+  update;
+  delete ( features : instance );
+  field ( readonly )
+  Itemno, ItemNoInt, Productionorder, Type, ConsumedQty, ItemDesc, Totbatchsize, Batchsize, SupplierBatchNo;
+
+  field ( features : instance ) Itemcode, Batch, NewQty, AdditionalQty, Stdqty, Storageloc, Comments;
+  factory action ( features : instance ) copydetails [1];
+  factory action ( features : instance ) additionalline [1];
+  validation validateItem on save { create; update; field Itemcode; }
+  determination onItemSave on save { create; update; delete; }
+  determination onItmDelete on save { delete; }
+  validation onValidateDel on save { delete; }
+  determination OnModify on modify
+  { create; update; field Stdqty;
+    field Totbatchsize;
+    field Batchsize; }
+  action ( features : instance ) delete_itm result [0..1] $self;
+  side effects
+  {
+    action delete_itm affects $self;
+    field Stdqty affects $self, entity _root;
+    field Totbatchsize affects $self, entity _root;
+    field Batchsize affects $self, entity _root;
+
+
+     action prtselect affects $self ;
+    action prtunselect affects $self;
+
+
+
+  }
+
+action prtselect ;
+ action prtunselect;
+
+
+  mapping for zbatchsheet_item
+    {
+      prt_select          = prt_select;
+      Itemno              = itemno;
+      Itemcode            = itemcode;
+      ReserveItmno        = reservationitm;
+      BatchReservationitm = batchreservationitm;
+      //Itemdesc = itemdesc;
+      Productionorder     = productionorder;
+      Unitcode            = unitcode;
+      Batch               = batch;
+      Batchsize           = batchsize;
+      Totbatchsize        = totbatchsize;
+      Plant               = plant;
+      Stdqty              = stdqty;
+      Storageloc          = storageloc;
+      Comments            = comments;
+      Type                = type;
+      AdditionalQty       = additionalqty;
+      NewQty              = newqty;
+      RequireQty          = requirementqty;
+      //ConsumedQty        = consumedqty;
+      IsDelete            = isdelete;
+      //SupplierBatchNo = supplierbatchno;
+      Createdby           = createdby;
+      Createdat           = createdat;
+      Locallastchangedby  = locallastchangedby;
+      Locallastchangedat  = locallastchangedat;
+      Lastchangedat       = lastchangedat;
+    }
+  association _root { with draft; }
+}
+
+define behavior for ZR_SALESORDER alias SalesOrder
+persistent table zsalesorder_tbl
+draft table zsalesorder_db_d
+lock dependent by _root
+authorization dependent by _root
+etag master LastChangedAt
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly )
+  Soitmid, Productionorder, Smpno, Orderqty, Printinstruct, Zlabel, Status, Createdat, Customer,
+  Createdby, socreatedby, sochangedby;
+  action ( features : instance ) confirm_so result [0..1] $self;
+
+  validation validatesoitm on save { create; update; field AllocateQty; }
+  determine action validsoitm { validation validatesoitm; }
+  field ( features : instance ) AllocateQty;
+
+  side effects
+  {
+    action confirm_so affects $self;
+    determine action validsoitm executed on field AllocateQty affects messages;
+
+  }
+  mapping for zsalesorder_tbl
+    {
+      Soitmid            = soitemno;
+      Productionorder    = productionorder;
+      Customer           = customer;
+      Smpno              = salesorder;
+      Orderqty           = orderqty;
+      AllocateQty        = allocateqty;
+      Zlabel             = zlabel;
+      Printinstruct      = printinstruct;
+      Status             = status;
+      Createdby          = createdby;
+      Createdat          = createdat;
+      Locallastchangedby = locallastchangedby;
+      Locallastchangedat = locallastchangedat;
+      Lastchangedat      = lastchangedat;
+    }
+  association _root { with draft; }
+}

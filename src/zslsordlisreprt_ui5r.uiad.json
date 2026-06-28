@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Sales Order List Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zsalesorderlistreport.zsalesorderlistreport"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_8D3D3FDBFBABCCCF19B1866B543AD467AE14ADD4_TM",
+    "semanticObject": "zsalesorderlistreport",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_8D3D3FDBFBABCCCF19B1866B543AD467AE14ADD4_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Sales Order List Report",
+        "subtitle": "Sales Order List Report"
+      }
+    }
+  ]
+}

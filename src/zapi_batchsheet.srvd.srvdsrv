@@ -1,0 +1,7 @@
+@EndUserText.label: 'Batch Sheet - API'
+define service ZAPI_BATCHSHEET
+  provider contracts odata_v4_ui {
+  expose ZR_BATCH_SHEET_HDR;
+  expose ZR_BATCHSHEET_ITEM;
+  expose ZR_SALESORDER;
+}

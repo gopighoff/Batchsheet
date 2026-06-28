@@ -1,0 +1,7 @@
+abstract;
+
+
+define behavior for ZD_CreateBatchData //alias <alias_name>
+{
+    field (mandatory) orderid;
+}

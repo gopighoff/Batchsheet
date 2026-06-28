@@ -1,0 +1,455 @@
+@UI: {
+    headerInfo: {
+    title.label: 'Batch Sheet',
+        typeName: 'Batch Sheet',
+        typeNamePlural: 'Batch Sheet(s)',
+        title: {
+            type: #STANDARD, value: 'Productionorder'
+        },
+
+        description: {
+            value: 'ProcessOrderText'
+        }
+    },
+    presentationVariant: [{
+        sortOrder: [{
+            by: 'Locallastchangedat',
+            direction: #DESC
+        }],
+        visualizations: [{
+            type: #AS_LINEITEM
+        }]
+    }]
+}
+@Metadata.layer: #CORE
+annotate view ZC_BATCH_SHEET_HDR with
+{
+  @UI.facet: [
+
+   {
+     label: 'General Information',
+     id: 'Grid1',
+     purpose: #STANDARD,
+     position: 10,
+     type: #IDENTIFICATION_REFERENCE
+   },
+   
+   {
+      id:'salesorder',
+  purpose:#STANDARD,
+  type: #LINEITEM_REFERENCE,
+  label: 'Sales Order Items',
+  position: 20,
+  targetElement: '_sodetails'
+
+   },
+   
+    {
+      id:'Item',
+  purpose:#STANDARD,
+  type: #LINEITEM_REFERENCE,
+  label: 'Items',
+  position: 30,
+  targetElement: '_item'
+
+   },
+      {
+                    id: 'Container1',
+                    type: #COLLECTION,
+                     label: 'Summary',
+                     position: 40
+      },
+       {
+                   id:              'Summary_Group1',
+                   type:            #FIELDGROUP_REFERENCE,
+                   parentId:        'Container1',
+                   targetQualifier: 'Summary_Group1',
+                   position:         10
+     },
+     {
+                    id: 'Container2',
+                    type: #COLLECTION,
+                     label: 'Administrative Data',
+                     position: 50
+      },
+       {
+                   id:              'Administrativedata',
+                   type:            #FIELDGROUP_REFERENCE,
+                   parentId:        'Container2',
+                   targetQualifier: 'Administrativedata',
+                   position:         10
+     }
+
+  ]
+
+  @UI.identification: [ {
+    position: 10
+  },
+  // { type: #FOR_ACTION, position: 10, dataAction: 'calculate_qty', label: 'Material List'},
+  // { type: #FOR_ACTION, position: 20, dataAction: 'fetch_so', label: 'Fetch Sales Order'},
+  // { type: #FOR_ACTION, position: 30, dataAction: 'Additional_line', label: 'Additional Material Qty'},
+  { type: #FOR_ACTION, position: 10,  dataAction: 'AddItem', label: 'Add New Line'},
+   { type: #FOR_ACTION, position: 40, dataAction: 'new_line', label: 'New Material Qty'},
+    { type: #FOR_ACTION, position: 50, dataAction: 'hold', label: 'Hold'},
+    { type: #FOR_ACTION, position: 60, dataAction: 'release', label: 'Release'},
+     { type: #FOR_ACTION, position: 70, dataAction: 'CheckAvail', label: 'Material'}
+ 
+  //       { type: #FOR_ACTION, position: 80, dataAction: 'Print', label: 'Print'}
+
+  ]
+  @UI.lineItem: [ {
+    position: 10
+
+
+  },
+       { type: #FOR_ACTION, position: 10, dataAction: 'Reset', label: 'Reset', invocationGrouping: #CHANGE_SET }
+
+  ]
+  @UI.selectionField: [ {
+    position: 10
+  }
+   ]
+
+  Productionorder;
+
+  @EndUserText.label: 'Order Quantity'
+  @UI.identification: [ {
+    position: 20 ,
+    label: 'Order Quantity'
+  } ]
+  @UI.lineItem: [ {
+    position: 20 ,
+    label: 'Order Quantity'
+  } ]
+
+  Orderqty;
+
+  @UI.identification: [ {
+    position: 30
+  } ]
+  @UI.lineItem: [ {
+    position: 30
+  } ]
+
+  ProductionUnit;
+
+  @EndUserText.label: 'Loss %'
+  @UI.identification: [ {
+    position: 40 ,
+    label: 'Loss %'
+  } ]
+  @UI.lineItem: [ {
+    position: 40 ,
+    label: 'Loss %'
+  } ]
+
+  Losspercent;
+
+  @EndUserText.label: 'Total Loss'
+  @UI.identification: [ {
+    position: 50 ,
+    label: 'Total Loss'
+  } ]
+  @UI.lineItem: [ {
+    position: 50 ,
+    label: 'Total Loss'
+  } ]
+
+  Totalloss;
+
+  @EndUserText.label: 'Bag Weight'
+  @UI.identification: [ {
+    position: 60 ,
+    label: 'Bag Weight'
+  } ]
+  @UI.lineItem: [ {
+    position: 60 ,
+    label: 'Bag Weight'
+  } ]
+
+  Bagweight;
+
+  @EndUserText.label: 'Balance Qty'
+  @UI.identification: [ {
+    position: 70 ,
+    label: 'Balance Qty'
+  } ]
+  @UI.lineItem: [ {
+    position: 70 ,
+    label: 'Balance Qty'
+  } ]
+
+  Balanceqty;
+
+  @EndUserText.label: 'Qty to Produce'
+  @UI.identification: [ {
+    position: 80 ,
+    label: 'Qty to Produce'
+  } ]
+  @UI.lineItem: [ {
+    position: 80 ,
+    label: 'Qty to Produce'
+  } ]
+
+  Qtytoproduce;
+
+  @EndUserText.label: 'Machine'
+  @UI.identification: [ {
+    position: 90 ,
+    label: 'Machine'
+  } ]
+  @UI.lineItem: [ {
+    position: 90 ,
+    label: 'Machine'
+  } ]
+  @UI.selectionField: [ {
+    position: 90
+  } ]
+  Machine;
+
+  @UI.identification: [ {
+    position: 100
+  } ]
+  @UI.lineItem: [ {
+    position: 100
+  } ]
+  @UI.selectionField: [ {
+    position: 100
+  } ]
+  Epgrade;
+
+  @UI.identification: [ {
+    position: 110
+  } ]
+  @UI.lineItem: [ {
+    position: 110
+  } ]
+
+  Color;
+
+  @EndUserText.label: 'No. of Batches'
+  @UI.identification: [ {
+    position: 120 ,
+    label: 'No. of Batches'
+  } ]
+  @UI.lineItem: [ {
+    position: 120 ,
+    label: 'No. of Batches'
+  } ]
+
+  Noofbatches;
+
+  @EndUserText.label: 'C/O Qty'
+  @UI.identification: [ {
+    position: 130 ,
+    label: 'C/O Qty'
+  } ]
+  @UI.lineItem: [ {
+    position: 130 ,
+    label: 'C/O Qty'
+  } ]
+
+  Carrierqty;
+
+  @EndUserText.label: 'C/O Batch number'
+  @UI.identification: [ {
+    position: 140 ,
+    label: 'C/O Batch number'
+  } ]
+  @UI.lineItem: [ {
+    position: 140 ,
+    label: 'C/O Batch number'
+  } ]
+
+  Carrierbatchno;
+
+  @UI.identification: [ {
+    position: 150
+  } ]
+  @UI.lineItem: [ {
+    position: 150
+  } ]
+
+  AppTest;
+
+  @UI.identification: [ {
+    position: 160
+  } ]
+  @UI.lineItem: [ {
+    position: 160
+  } ]
+
+  SplInstruct;
+
+  @EndUserText.label: 'Comments'
+  @UI.identification: [ {
+    position: 170 ,
+    label: 'Comments'
+  } ]
+  @UI.lineItem: [ {
+    position: 170 ,
+    label: 'Comments'
+  } ]
+
+  Comments;
+
+  @EndUserText.label: 'FG Batch No'
+  @UI.identification: [ {
+    position: 170 ,
+    label: 'FG Batch No'
+  } ]
+  @UI.lineItem: [ {
+    position: 170 ,
+    label: 'FG Batch No'
+  } ]
+  @UI.selectionField: [ {
+    position: 170
+  } ]
+  FGBatchNo;
+
+
+  @EndUserText.label: 'IsBatchCreated'
+  @UI.identification: [ {
+    position: 170 ,
+    label: 'IsBatchCreated'
+  } ]
+  @UI.lineItem: [ {
+    position: 170 ,
+    label: 'IsBatchCreated'
+  } ]
+
+  Batchcreated;
+  @EndUserText.label: 'Order Date'
+  @UI.identification: [ {
+   position: 180
+  } ]
+  @UI.lineItem: [ {
+    position: 180
+  } ]
+  @UI.selectionField: [ {
+    position: 180
+  } ]
+  Orderdate;
+  @EndUserText.label: 'CMN No'
+  @UI.identification: [ {
+   position: 180
+  } ]
+  @UI.lineItem: [ {
+    position: 180
+  } ]
+
+  CMNno;
+  @EndUserText.label: 'Total Std Quantity'
+ @UI.fieldGroup: [{position: 10, qualifier: 'Summary_Group1'}]
+  totalstdqty;
+  @EndUserText.label: 'Total Batch Size'
+
+ @UI.fieldGroup: [{position: 20, qualifier: 'Summary_Group1'}]
+
+  totalbatchsize;
+ @EndUserText.label: 'Batch Size'
+ @UI.fieldGroup: [{position: 30, qualifier: 'Summary_Group1'}]
+  batchsz;
+  
+  @EndUserText.label: 'Batch Status'
+  @UI.identification: [ {
+    position: 180 ,
+    label: 'Batch Status'
+  } ]
+  @UI.lineItem: [ {
+    position: 180 ,
+    label: 'Batch Status'
+  } ]
+  @UI.selectionField: [ {
+    position: 180
+  } ]
+
+  BatchStatus;
+  @EndUserText.label: 'Batch Size'
+  @UI.identification: [ {
+    position: 180 ,
+    label: 'Batch Size'
+  } ]
+  @UI.lineItem: [ {
+    position: 180 ,
+    label: 'Batch Size'
+  } ]
+  @UI.selectionField: [ {
+    position: 180
+  } ]
+
+  BatchSize;
+    @UI.identification: [ {
+    position: 160
+  } ]
+  @UI.lineItem: [ {
+    position: 160
+  } ]
+
+  CalculateType;
+  
+//    @EndUserText.label: 'Carry Over Reservation Item'
+//  @UI.identification: [ {
+//    position: 170
+//  } ]
+//   @UI.lineItem: [ {
+//    position: 170
+//  } ]
+//  
+//  CarryReserveItm;
+
+  @EndUserText.label: 'Created By'
+
+ 
+  @UI.lineItem: [ {
+    position: 180
+  } ]
+  @UI.selectionField: [ {
+    position: 180
+  } ]
+   @UI.fieldGroup: [{position: 10, qualifier: 'Administrativedata'}]
+  
+  created_by;
+
+  
+  @UI.lineItem: [ {
+    position: 190
+  } ]
+  @UI.selectionField: [ {
+    position: 190
+  } ]
+     @UI.fieldGroup: [{position: 20, qualifier: 'Administrativedata'}]
+  Createdat;
+  @EndUserText.label: 'Changed By'
+ 
+  @UI.lineItem: [ {
+    position: 200
+  } ]
+  @UI.selectionField: [ {
+    position: 200
+  } ]
+     @UI.fieldGroup: [{position: 30, qualifier: 'Administrativedata'}]
+  changedby;
+
+
+  @UI.lineItem: [ {
+    position: 220
+  } ]
+  @UI.selectionField: [ {
+    position: 220
+  } ]
+     @UI.fieldGroup: [{position: 40, qualifier: 'Administrativedata'}]
+  Lastchangedat;
+  
+ 
+@UI.selectionField: [
+{ element: '_sodetails.Smpno', position: 230  },
+{ element: '_sodetails.Soitmid', position: 240  },
+{ element: '_sodetails.Status', position: 250  },
+{ element: '_sodetails.Customer', position: 260  }
+]
+
+
+_sodetails;
+
+}

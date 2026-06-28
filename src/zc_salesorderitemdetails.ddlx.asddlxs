@@ -1,0 +1,369 @@
+@Metadata.layer: #CORE
+@UI: {
+headerInfo: {
+title.label: 'Sales Order',
+typeName: 'Sales Order',
+typeNamePlural: 'Sales Order Details',
+title: { type: #STANDARD, value: 'SalesOrder' }
+}
+}
+annotate entity ZC_SALESORDERITEMDETAILS with
+{
+  /* Sales Order – link to SalesOrder app */
+  @UI: {
+  lineItem: [
+  { position: 10, cssDefault.width: '7rem',
+  type: #WITH_INTENT_BASED_NAVIGATION,
+  semanticObjectAction: 'display'
+  }, { type: #FOR_ACTION, position: 10, dataAction: 'UpdateSalesOrderItem', label: 'Update Hold Reason'},
+     { type: #FOR_ACTION, position: 20, dataAction: 'UpdateRMCheck', label: 'Update RM Status', invocationGrouping: #CHANGE_SET},
+     { type: #FOR_ACTION, position: 30, dataAction: 'UpdateNonProdRelCheck', label: 'Update Non-Production Relevant', invocationGrouping: #CHANGE_SET}
+  ],
+  selectionField:[ { position: 40 }]
+  }
+  @Consumption.valueHelpDefinition: [
+     {
+       entity: {
+         name   : 'I_SalesDocumentStdVH',
+         element: 'SalesDocument'
+       }
+     }
+    ]
+  @EndUserText.label: 'Sales DocNo'
+  @Consumption.semanticObject: 'SalesOrder'
+  SalesOrder;
+
+  /* Creation Date */
+  @UI.selectionField:[ { position: 250 }]
+  @UI: {
+  lineItem: [ { position: 20, cssDefault.width: '12rem' } ]
+  }
+  @EndUserText.label: 'CreationDateTime'
+  SalesOrderCreationIdentity;
+  
+//    /* Creation Time */
+//  @UI.selectionField:[ { position: 260 }]
+//  @UI: {
+//  lineItem: [ { position: 30, cssDefault.width: '7rem' } ]
+//  }
+//  @EndUserText.label: 'CreateTm'
+//  CreationTime;
+
+  /* Order Date */
+  @UI: {
+  lineItem: [ { position: 40, cssDefault.width: '7rem' } ],
+  selectionField:[ { position: 40 }]
+  }
+  @EndUserText.label: 'OrderDate'
+  SalesOrderDate; 
+
+  /* Target Date */
+  @UI: {
+  lineItem: [ { position: 50, cssDefault.width: '7rem' } ]
+  }
+  @EndUserText.label: 'TargetDt'
+  RequestedDeliveryDate;
+
+  /* Customer Name */
+  @UI: {
+  lineItem: [ { position: 60, cssDefault.width: '10rem' } ]
+  }
+  @EndUserText.label: 'CustomerName'
+  BPCustomerName;
+
+  /* Line Number */
+  @UI: {
+  lineItem: [ { position: 70, cssDefault.width: '5rem' } ],
+  selectionField:[ { position: 50 }]
+  }
+  @Consumption.valueHelpDefinition: [
+     {
+       entity: {
+         name   : 'I_SalesDocumentItemStdVH',
+         element: 'SalesDocumentItem'
+       },
+       additionalBinding: [{ localElement: 'SalesOrder' , element: 'SalesDocument' } ]
+     }
+    ]
+  @EndUserText.label: 'LineNo'
+  SalesOrderItem;
+
+  /* EPGrade */
+  @UI: {
+  lineItem: [ { position: 80, semanticObject: 'zsalesorderitemwithbom', cssDefault.width: '7rem',
+  semanticObjectAction: 'display',
+  type: #WITH_INTENT_BASED_NAVIGATION,
+  value: 'BillOfMaterial', hidden: true}, { position: 70 } ],
+  selectionField:[ { position: 80 }]
+  }
+  @Consumption.semanticObject: 'zsalesorderitemwithbom'
+  @Consumption.valueHelpDefinition: [
+   {
+     entity: {
+       name   : 'I_ProductDescription_2',
+       element: 'Product'
+     }
+   }
+  ]
+  @EndUserText.label: 'EPGrade'
+  Product;
+
+  /* Order Quantity */
+  @UI: {
+  lineItem: [ { position: 90 , cssDefault.width: '7rem'} ]
+  }
+  @EndUserText.label: 'OrderQty (KG)'
+  OrderQuantity;
+
+  /* Delivered Quantity */
+  @UI: {
+  lineItem: [ { position: 100, cssDefault.width: '7rem' } ]
+  }
+  @EndUserText.label: 'QtyDel (KG)'
+  QuantityInBaseUnit;
+
+  /* Color */
+  @UI: {
+  lineItem: [ { position: 110, cssDefault.width: '10rem' } ]
+  }
+  @EndUserText.label: 'Color'
+  SalesOrderItemText;
+
+  /* LabelAs */
+  @UI: {
+  lineItem: [ { position: 120, cssDefault.width: '7rem' } ]
+  }
+  @EndUserText.label: 'LabelAs'
+  LabelAs;
+
+  /* Print Instruction */
+  @UI: {
+  lineItem: [ { position: 130, cssDefault.width: '10rem' } ]
+  }
+  @EndUserText.label: 'PrintInstruc'
+  PrintInstructions;
+
+  /* Delivery Open Quantity – navigation to Outbound Delivery app */
+  @UI.lineItem: [
+  { position: 80,
+  label: 'Reference SD Document', cssDefault.width: '7rem',
+  semanticObject: 'zopenoutbounddelivery',
+  semanticObjectAction: 'display',
+  type: #WITH_INTENT_BASED_NAVIGATION,
+  value: 'ODProduct',
+  hidden: true },
+  { position: 140, label: 'DOQty(KG)', cssDefault.width: '7rem' }
+  ]
+  @Consumption.semanticObject: 'zopenoutbounddelivery'
+  DeliveryOpenQuantity;
+
+  /* On Hand Quantity */
+  @UI: {
+  lineItem: [
+  { position: 300, cssDefault.width: '7rem',
+  label: 'Stock',
+  semanticObject: 'zmaterialstockdetails',
+  semanticObjectAction: 'display',
+  type: #WITH_INTENT_BASED_NAVIGATION,
+  value: 'Material',
+  hidden: true },
+  { position: 150, label: 'QtyOnHand(KG)' , cssDefault.width: '7rem'} ]
+  }
+  @Consumption.semanticObject: 'zmaterialstockdetails'
+  @Consumption.semanticObjectMapping.additionalBinding: [
+  { element: 'Material',          localElement: 'Material'           }, // example mapping
+  { element: 'Plant',             localElement: 'Plant'             }
+  ]
+  OnHandqty;
+
+  /* Balance Quantity */
+  @UI: {
+  lineItem: [ { position: 160, cssDefault.width: '7rem' } ]
+  }
+  @EndUserText.label: 'BalQty(KG)'
+  BalanceQuantity;
+
+  /* RM Status */
+  @UI: {
+  lineItem: [ { position: 170, cssDefault.width: '7rem' } ]
+  }
+  @EndUserText.label: 'RMStatus'
+  RMCheck;
+
+  /* Hold Reason */
+  @UI: {
+  lineItem: [ { position: 180, cssDefault.width: '10rem' } ]
+  }
+  @EndUserText.label: 'HOLDREASON'
+  HoldReason;
+  
+    /* Non Production Relevant */
+  @UI: {
+  lineItem: [ { position: 190, cssDefault.width: '10rem' } ]
+  }
+  @EndUserText.label: 'Non-Production Relevant'
+  NonProductionRelevant;
+
+  /* Production Order Status */
+  @UI: {
+   selectionField:[ { position: 100 }]
+  }
+  @Consumption.valueHelpDefinition:
+  [
+  {
+  entity: {name: 'ZZ_PRDORD_STS_OVS' , element: 'text'}
+  }
+  ]
+  @UI: {
+  lineItem: [ { position: 200 , cssDefault.width: '7rem'} ]
+  }
+  @EndUserText.label: 'ProdOrderStatus'
+  ProductionOrderStatus;
+
+  /* Sales Order Status */
+  @UI: {
+  lineItem: [ { position: 210, cssDefault.width: '7rem' } ],
+   selectionField:[ { position: 90 }]
+  }
+  @Consumption.valueHelpDefinition: [
+    {
+      entity: {
+        name   : 'ZD_SALESORDERSTATUS_VH',
+        element: 'text'
+      }
+    }
+   ]
+  @Consumption.filter.defaultValue: 'On Hold'
+ //  @Consumption.filter: {
+ //  selectionType      : #SINGLE,
+ //  multipleSelections : false,
+ //  defaultValue       : 'On Hold'
+ //  }
+  @EndUserText.label: 'SalesOrderStatus'
+
+  SalesOrderStatus;
+
+  /* Item Rejection Reason */
+  @UI: {
+  lineItem: [ { position: 220, cssDefault.width: '7rem' } ]
+  }
+  @EndUserText.label: 'RejectionReason'
+  RejectReason;
+
+  /* Customer PO Number */
+  @UI: {
+  lineItem: [ { position: 230, cssDefault.width: '7rem' } ]
+  }
+  @EndUserText.label: 'Customer Po Number'
+  PurchaseOrderByCustomer;
+
+  /* Customer PO Date */
+  @UI: {
+  lineItem: [ { position: 240 , cssDefault.width: '7rem'} ]
+  }
+  @EndUserText.label: 'Cust PODate'
+  CustomerPurchaseOrderDate;
+
+  /* Material Group */
+  @UI: {
+  lineItem: [ { position: 250 , cssDefault.width: '7rem'} ]
+  }
+  @EndUserText.label: 'MaterialGroup'
+  ProductGroup;
+
+  /* Material Group */
+  @UI: {
+  lineItem: [ { position: 260, cssDefault.width: '7rem' } ]
+  }
+  @EndUserText.label: 'Acc Category'
+  AccCategory;
+
+  /* Created By */
+  @UI: {
+  lineItem: [ { position: 270, cssDefault.width: '7rem' } ]
+  }
+  @EndUserText.label: 'Created By'
+  CreatedByUserName;
+
+  /* Sales Person */
+  @UI: {
+  lineItem: [ { position: 280 , cssDefault.width: '7rem'} ]
+  }
+  @EndUserText.label: 'SalesPerson'
+  PersonFullName;
+
+  /* Distribution Channel */
+  @UI: {
+  lineItem: [ { position: 290 , cssDefault.width: '7rem'} ]
+  }
+  @EndUserText.label: 'DistributionChannel'
+  DistributionChannelName;
+
+  @UI: {
+  selectionField:[ { position: 20 }]
+  }
+  @EndUserText.label: 'Distribution Channel'
+  @Consumption.valueHelpDefinition: [
+     {
+       entity: {
+         name   : 'I_DistributionChannel',
+         element: 'DistributionChannel'
+       }
+     }
+    ]
+  DistributionChannel;
+
+  /* Sales Document Type */
+  @UI: {
+  lineItem: [ { position: 300, cssDefault.width: '7rem' } ],
+  selectionField:[ { position: 10 }]
+  }
+  @Consumption.valueHelpDefinition: [
+   {
+     entity: {
+       name   : 'ZD_SALESDOCUMENTTYPEVH',
+       element: 'SalesDocumentTypeName'
+     }
+   }]
+  @EndUserText.label: 'Sales Document Type'
+  SalesOrderTypeName;
+
+  /* Country */
+  @UI: {
+  lineItem: [ { position: 310 , cssDefault.width: '7rem'} ]
+  }
+  @EndUserText.label: 'Country'
+  Country;
+
+  /* Customer */
+  @UI: {
+   lineItem: [ { position: 320, hidden: true } ],
+   selectionField:[ { position: 60 }]
+  }
+  @EndUserText.label: 'Customer'
+  @Consumption.valueHelpDefinition: [
+     {
+       entity: {
+         name   : 'I_Customer',
+         element: 'Customer'
+       }
+     }
+    ]
+  Customer;
+
+  /* Sales Person */
+  @UI: {
+   selectionField:[ { position: 70 }]
+  }
+  @EndUserText.label: 'Sales Person'
+  @Consumption.valueHelpDefinition: [
+     {
+       entity: {
+         name   : 'I_PersonWorkAgreement_1',
+         element: 'Person'
+       }
+     }
+    ]
+  PersonID;
+
+}

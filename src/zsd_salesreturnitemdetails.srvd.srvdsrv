@@ -1,0 +1,4 @@
+@EndUserText.label: 'Sales Return Item Details'
+define service ZSD_SALESRETURNITEMDETAILS {
+  expose ZC_SALESRETURNITEMDETAILS;
+}

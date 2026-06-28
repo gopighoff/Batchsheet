@@ -1,0 +1,69 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+    title.label: 'Batch List',
+        typeName: 'Batch List',
+        typeNamePlural: 'Batch List',
+        title: {
+            type: #STANDARD, value: 'ReservationItem'
+        }
+    }
+}
+annotate entity ZC_MFGORDERCOMPONENT
+    with 
+{
+   @UI.facet:
+  [
+    {
+        id:'Bacthes',
+        purpose:#STANDARD,
+        type: #IDENTIFICATION_REFERENCE,
+        label: 'Batch List',
+        position: 10
+     }
+  ] 
+   @UI:
+  {
+  lineItem:
+     [ { position: 10 }],
+     identification: [ { position: 10 } ],
+     selectionField: [ { position: 10 } ] }
+      @EndUserText.label: 'Item No'
+  BatchMasterReservationItem;
+  @UI:
+  {
+  lineItem:
+     [ { position: 20 }],
+     identification: [ { position: 20 } ],
+     selectionField: [ { position: 20 } ] }
+      @EndUserText.label: 'Batch'
+  Batch;
+  
+    @UI:
+  {
+  lineItem:
+     [ { position: 30 }],
+     identification: [ { position: 30 } ],
+     selectionField: [ { position: 30 } ] }
+      @EndUserText.label: 'Supplier Batch'
+  SupplierBatch;
+  
+    @UI:
+  {
+  lineItem:
+     [ { position: 40 }],
+     identification: [ { position: 40 } ],
+     selectionField: [ { position: 40 } ] }
+      @EndUserText.label: 'Requirement Qty'
+  RequiredQuantity;
+  
+      @UI:
+  {
+  lineItem:
+     [ { position: 50 }],
+     identification: [ { position: 50 } ],
+     selectionField: [ { position: 50 } ] }
+      @EndUserText.label: 'Batch Split Indicator'
+  IsSplitBatch;
+  
+}

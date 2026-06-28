@@ -1,0 +1,14 @@
+unmanaged implementation in class zbp_d_salesreturnitemdetails unique;
+strict ( 2 );
+
+define behavior for ZD_SALESRETURNITEMDETAILS //alias <alias_name>
+//late numbering
+lock master
+authorization master ( global, instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) SalesOrder, SalesOrderItem, Product;
+}

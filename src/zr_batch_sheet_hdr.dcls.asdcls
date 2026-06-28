@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_BATCH_SHEET_HDR'
+@MappingRole: true
+define role ZR_BATCH_SHEET_HDR {
+  grant select on ZR_BATCH_SHEET_HDR
+  where TRUE;
+}

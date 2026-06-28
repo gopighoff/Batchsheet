@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Material Stock Details"
+  },
+  "ui5AppDetails": {
+    "appId": "zmaterialstockdetails.zmaterialstockdetails"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_66F68E7DBB730089A2976FC6AD14E2E3BE64BDA4_TM",
+    "semanticObject": "zmaterialstockdetails",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_66F68E7DBB730089A2976FC6AD14E2E3BE64BDA4_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Material Stock Details",
+        "subtitle": "Material Stock Details"
+      }
+    }
+  ]
+}

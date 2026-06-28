@@ -1,0 +1,21 @@
+unmanaged implementation in class zbp_d_salesorderitemdetails unique;
+strict ( 2 );
+
+define behavior for ZD_SALESORDERITEMDETAILS //alias <alias_name>
+//late numbering
+lock master
+authorization master ( global, instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  action UpdateSalesOrderItem parameter ZAE_RMCHECK;// result [0..1] $self;
+
+  action UpdateNonProdRelCheck parameter ZAE_NONPRODUCTIONRELEVANT;
+
+  action UpdateRMCheck;
+
+  field ( readonly ) SalesOrder, SalesOrderItem;
+}

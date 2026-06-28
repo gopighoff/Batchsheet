@@ -1,0 +1,9 @@
+ projection implementation in class zbp_c_salesreturnitemdetails unique;
+strict ( 2 );
+
+define behavior for ZC_SALESRETURNITEMDETAILS //alias <alias_name>
+{
+//  use create;
+//  use update;
+//  use delete;
+}

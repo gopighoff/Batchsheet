@@ -1,0 +1,4 @@
+@EndUserText.label: 'Open Outbound Delivery'
+define service ZSD_OPENOUTBOUNDDELIVERY {
+  expose ZC_OPENOUTBOUNDDELIVERY;
+}

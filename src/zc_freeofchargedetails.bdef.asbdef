@@ -1,0 +1,9 @@
+projection implementation in class zbp_c_freeofchargedetails unique;
+strict ( 2 );
+
+define behavior for ZC_FREEOFCHARGEDETAILS //alias <alias_name>
+{
+//  use create;
+//  use update;
+//  use delete;
+}

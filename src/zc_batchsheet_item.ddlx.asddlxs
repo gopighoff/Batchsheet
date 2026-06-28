@@ -1,0 +1,201 @@
+@Metadata.layer: #CORE
+@UI: {
+
+    headerInfo: {
+
+    title.label: 'BatchSheet Item',
+        typeName: 'BatchSheet Item',
+        typeNamePlural: 'BatchSheet Items',
+        title: {
+            type: #STANDARD, value: 'ItemNoInt'
+        }
+    }
+}
+annotate view ZC_BATCHSHEET_ITEM with
+{
+  @UI.facet:
+  [
+    {
+        id:'Item',
+        purpose:#STANDARD,
+        type: #IDENTIFICATION_REFERENCE,
+        label: 'Items',
+        position: 10
+    },
+
+     {
+         id:'Batches',
+  purpose:#STANDARD,
+  type: #LINEITEM_REFERENCE,
+  label: 'Batch List',
+  position: 30,
+  targetElement: '_component'
+
+    }
+  ]
+  @UI: {
+  lineItem:
+   [
+   //{ position:10 } , { type: #FOR_ACTION, position: 10, dataAction: 'copydetails', label: 'Copy', inline: false, invocationGrouping: #CHANGE_SET },
+   { position:10 } , 
+   { type: #FOR_ACTION, position: 10, dataAction: 'additionalline', label: 'Additional Material Qty', inline: false, invocationGrouping: #CHANGE_SET }
+//   { type: #FOR_ACTION, position: 20, dataAction: 'prtselect', label: 'Select', inline: false, invocationGrouping: #CHANGE_SET },
+//   { type: #FOR_ACTION, position: 30, dataAction: 'prtunselect', label: 'Un-Select', inline: false, invocationGrouping: #CHANGE_SET }   
+   ],
+   identification: [ { position: 10 } ],
+   selectionField: [ { position: 10 } ] }
+  @UI.hidden: true
+  Itemno;
+  
+  
+   @UI:
+  {
+  lineItem:
+     [ { position: 10 }],
+     identification: [ { position: 10 } ],
+     selectionField: [ { position: 10 } ] }
+  @EndUserText.label: 'sec'
+   @UI.hidden: true
+  prt_select;
+  
+  @UI:
+   {
+   lineItem:
+      [ { position: 10 }],
+      identification: [ { position: 10 } ],
+      selectionField: [ { position: 10 } ] }
+  @EndUserText.label: 'Item No'
+
+  ItemNoInt;
+
+
+  @UI:
+  {
+  lineItem:
+     [ { position: 20 }],
+     identification: [ { position: 20 } ],
+     selectionField: [ { position: 20 } ] }
+  @EndUserText.label: 'Item Code'
+  Itemcode;
+
+  @UI:
+  {
+  lineItem:
+      [ { position: 30 } ],
+      identification: [ { position: 30 } ],
+      selectionField: [ { position: 30 } ] }
+  @EndUserText.label: 'Item Name'
+  ItemDesc;
+  //  @UI:
+  //    {
+  //    lineItem:
+  //        [ { position: 40 } ],
+  //        identification: [ { position: 40 } ],
+  //        selectionField: [ { position: 40 } ] }
+  @UI:
+  {
+  lineItem:
+      [ { position: 40 } ],
+      identification: [ { position: 40 } ],
+      selectionField: [ { position: 40 } ] }
+  @EndUserText.label: 'Std Quantity'
+
+  Stdqty;
+
+  @UI:
+      {
+      lineItem:
+          [ { position: 50 } ],
+          identification: [ { position: 50 } ],
+          selectionField: [ { position: 50 } ] }
+  @EndUserText.label: 'Total Batch Size'
+  Totbatchsize;
+
+  @UI:
+    {
+    lineItem:
+        [ { position: 60 } ],
+        identification: [ { position: 60 } ],
+        selectionField: [ { position: 60 } ] }
+  @EndUserText.label: 'Batch Size'
+  Batchsize;
+
+  @UI:
+    {
+    lineItem:
+        [ { position: 70 } ],
+        identification: [ { position: 70 } ],
+        selectionField: [ { position: 70 } ] }
+  @EndUserText.label: 'Storage Location'
+  Storageloc;
+
+
+
+  @UI:
+       {
+       lineItem:
+           [ { position: 90 } ],
+           identification: [ { position: 90 } ],
+           selectionField: [ { position: 90 } ] }
+  @EndUserText.label: 'Batch'
+  Batch;
+  @UI:
+        {
+        lineItem:
+            [ { position: 100 } ],
+            identification: [ { position: 100 } ],
+            selectionField: [ { position: 100 } ] }
+  @EndUserText.label: 'Comments'
+  Comments;
+  @UI:
+     {
+     lineItem:
+         [ { position: 110 } ],
+         identification: [ { position: 110 } ],
+         selectionField: [ { position: 110 } ] }
+  @EndUserText.label: 'Supplier Batch Number'
+  SupplierBatchNo;
+  @UI:
+     {
+     lineItem:
+         [ { position: 120 } ],
+         identification: [ { position: 120 } ],
+         selectionField: [ { position: 120 } ] }
+  @EndUserText.label: 'Actual Consumption'
+  ConsumedQty;
+  @UI:
+      {
+      lineItem:
+          [ { position: 120 } ],
+          identification: [ { position: 120 } ],
+          selectionField: [ { position: 120 } ] }
+  @EndUserText.label: 'Additional Material Qty'
+  AdditionalQty;
+
+  @UI:
+      {
+      lineItem:
+          [ { position: 130 } ],
+          identification: [ { position: 130 } ],
+          selectionField: [ { position: 130 } ] }
+  @EndUserText.label: 'New Material Qty'
+  NewQty;
+  @UI:
+      {
+      lineItem:
+          [ { position: 140 } ],
+          identification: [ { position: 140 } ],
+          selectionField: [ { position: 140 } ] }
+  @EndUserText.label: 'Type'
+  Type;
+
+  //     @UI:
+  //       {
+  //       lineItem:
+  //           [ { position: 140 } ],
+  //           identification: [ { position: 140 } ],
+  //           selectionField: [ { position: 140 } ] }
+  //            @EndUserText.label: 'Reservation Item'
+  //  ReserveItmno;
+
+}

@@ -1,0 +1,100 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+    title.label: 'Sales Order Item',
+        typeName: 'Sales Order Item',
+        typeNamePlural: 'Sales Order Items',
+        title: {
+            type: #STANDARD, value: 'Smpno'
+        }
+    }
+}
+annotate entity ZC_SALESORDER
+    with 
+{
+
+   @UI.facet:
+  [
+    {
+        id:'salesorder',
+        purpose:#STANDARD,
+        type: #IDENTIFICATION_REFERENCE,
+        label: 'Sales Order Item',
+        position: 10
+     }
+  ]
+  @UI: {
+  lineItem:
+   [ { position:10 }, 
+   { type: #FOR_ACTION, position: 10, dataAction: 'confirm_so', label: 'Confirm', inline: false, invocationGrouping: #CHANGE_SET } ],
+   identification: [ { position: 10 } ],
+   selectionField: [ { position: 10 } ] }
+ @EndUserText.label: 'SMP No.'
+ 
+  Smpno;
+
+ 
+  @UI:
+  {
+  lineItem:
+     [ { position: 20 } ],
+     identification: [ { position: 20 } ],
+     selectionField: [ { position: 20 } ] }
+     @EndUserText.label: 'Sales Order Item'
+  Soitmid;
+
+  @UI:
+  {
+  lineItem:
+      [ { position: 30 } ],
+      identification: [ { position: 30 } ],
+      selectionField: [ { position: 30 } ] }
+@EndUserText.label: 'Customer'
+  Customer;
+
+  @UI:
+  {
+  lineItem:
+      [ { position: 40 } ],
+      identification: [ { position: 40 } ],
+      selectionField: [ { position: 40 } ] }
+      @EndUserText.label: 'Quantity'
+  Orderqty;
+
+ @UI:
+  {
+  lineItem:
+      [ { position: 40 } ],
+      identification: [ { position: 40 } ],
+      selectionField: [ { position: 40 } ] }
+      @EndUserText.label: 'Allocate Quantity'
+  AllocateQty;
+
+  @UI:
+    {
+    lineItem:
+        [ { position: 50 } ],
+        identification: [ { position: 50 } ],
+        selectionField: [ { position: 50 } ] }
+       @EndUserText.label: 'Label As'
+  Zlabel;
+
+  @UI:
+      {
+      lineItem:
+          [ { position: 60 } ],
+          identification: [ { position: 60 } ],
+          selectionField: [ { position: 60 } ] }
+          @EndUserText.label: 'Print instruction'
+  Printinstruct;
+  
+    @UI:
+      {
+      lineItem:
+          [ { position: 760 } ],
+          identification: [ { position: 70 } ],
+          selectionField: [ { position: 70 } ] }
+          @EndUserText.label: 'Confirm Status'
+  Status;
+    
+}

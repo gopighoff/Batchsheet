@@ -1,0 +1,4 @@
+@EndUserText.label: 'Material Stock Details'
+define service ZSD_MATERIALSTOCKDETAILS {
+  expose ZC_MATERIALSTOCKDETAILS;
+}

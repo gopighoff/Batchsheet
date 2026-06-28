@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZMC_BATCHSHEET</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Batch Sheet - Message Class</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMC_BATCHSHEET</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Material &amp;1 not found in standard order</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMC_BATCHSHEET</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Storage Location mismatch for material &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMC_BATCHSHEET</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Batch mismatch for material &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMC_BATCHSHEET</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Quantity mismatch for material &amp;1</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

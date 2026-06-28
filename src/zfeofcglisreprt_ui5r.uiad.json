@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "FoC Sales order list report"
+  },
+  "ui5AppDetails": {
+    "appId": "zfreeofchargelistreport"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_09B4A0D469E56DC57D4627BAAABD273C99DFB5E5_TM",
+    "semanticObject": "zfreeofchargelistreport",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_09B4A0D469E56DC57D4627BAAABD273C99DFB5E5_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "FoC Sales order list report"
+      }
+    }
+  ]
+}

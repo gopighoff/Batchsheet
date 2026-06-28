@@ -1,0 +1,79 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+    title.label: 'Open Outbound Delivery',
+        typeName: 'Open Outbound Delivery',
+        typeNamePlural: 'Open Outbound Delivery Details',
+        title: {
+            type: #STANDARD, value: 'OutboundDelivery'
+        }
+    }
+}
+annotate entity ZC_OPENOUTBOUNDDELIVERY with
+{
+@UI:
+  {
+  lineItem:
+   [ { position: 10 } ],
+   identification: [ { position: 10 } ], 
+   selectionField: [{ position: 10 }] }
+  @EndUserText.label: 'EP Grade'
+  ODProduct;
+  
+  @UI:
+  {
+  lineItem:
+   [ { position: 20 } ],
+   identification: [ { position: 20 } ] }
+  @EndUserText.label: 'OrderNumber'
+  ReferenceSDDocument;
+  
+  @UI:
+  {
+  lineItem:
+   [ { position: 30 } ],
+   identification: [ { position: 30, hidden: true } ] }
+  @EndUserText.label: 'OrderLineNumber'
+  ReferenceSDDocumentItem;
+  
+  @UI:
+  {
+  lineItem:
+   [ { position: 40 } ],
+   identification: [ { position: 40 } ] }
+  @EndUserText.label: 'SO Date'
+   SalesDocumentDate;
+  
+  @UI:
+  {
+  lineItem:
+   [ { position: 50 } ],
+   identification: [ { position: 50 } ] }
+  @EndUserText.label: 'DO Number'
+  OutboundDelivery;
+  
+  @UI:
+  {
+  lineItem:
+   [ { position: 60 } ],
+   identification: [ { position: 60 } ] }
+  @EndUserText.label: 'DODate'
+  DeliveryCreationDate;
+  
+  @UI:
+  {
+  lineItem:
+   [ { position: 70 } ],
+   identification: [ { position: 70 } ] }
+  @EndUserText.label: 'Customer'
+  CustomerFullName;
+  
+  @UI:
+  {
+  lineItem:
+   [ { position: 80 } ],
+   identification: [ { position: 80 } ] }
+  @EndUserText.label: 'DO Qty'
+  ActualDeliveryQuantity;
+
+}
